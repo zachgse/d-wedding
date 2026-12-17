@@ -61,7 +61,7 @@ Tick a task (`- [x]`) only when it is done and verified. Details for each phase 
 - [x] `listGalleryPage` blind server action
 - [x] Masonry gallery with infinite scroll and blind `PhotoModal` actions
 - [x] Guests page: disable/enable, set password
-- [ ] Verify Cloudinary CORS for originals
+- [x] Verify Cloudinary CORS for originals
 - [x] Download all (desktop, streamed ZIP, progress)
 - [x] Unit test for the stats function
 - [x] Check: admin network data has no owner or like fields for photos

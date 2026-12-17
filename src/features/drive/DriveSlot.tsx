@@ -45,7 +45,7 @@ export function EmptySlot({ disabled, onPick }: EmptyProps) {
       type="button"
       onClick={onPick}
       disabled={disabled}
-      className="flex aspect-square flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed text-ink-muted disabled:opacity-50"
+      className="flex aspect-square flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed cursor-pointer text-ink-muted disabled:cursor-not-allowed disabled:opacity-50"
     >
       <Plus className="size-6" aria-hidden />
       <span className="text-sm font-medium">Add photo</span>

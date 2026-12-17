@@ -11,13 +11,14 @@ type Props = { photoId: string; liked: boolean; count: number };
 const THROTTLE_MS = 1000;
 
 export function LikeButton({ photoId, liked, count }: Props) {
-  const [tap, setTap] = useState<{ value: boolean; base: boolean }>();
+  const [tap, setTap] = useState<{ value: boolean; base: boolean; baseCount: number }>();
   const [popKey, setPopKey] = useState(0);
   const lastTap = useRef(0);
 
   const pending = tap && tap.base === liked ? tap.value : undefined;
   const shownLiked = pending ?? liked;
-  const delta = pending === undefined ? 0 : pending ? 1 : -1;
+  const countSettled = tap !== undefined && tap.baseCount !== count;
+  const delta = pending === undefined || countSettled ? 0 : pending ? 1 : -1;
   const shownCount = Math.max(0, count + delta);
 
   async function onClick() {
@@ -25,7 +26,7 @@ export function LikeButton({ photoId, liked, count }: Props) {
     if (now - lastTap.current < THROTTLE_MS) return;
     lastTap.current = now;
     const next = !shownLiked;
-    setTap({ value: next, base: liked });
+    setTap({ value: next, base: liked, baseCount: count });
     if (next) setPopKey((k) => k + 1);
     const result = await toggleLike(photoId);
     if (!result.ok) {

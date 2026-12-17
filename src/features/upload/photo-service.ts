@@ -33,7 +33,8 @@ export async function uploadPhoto(
     stored = await deps.store.upload(input);
     const id = await deps.commit(input.uid, stored);
     return { ok: true, id, stored };
-  } catch {
+  } catch (error) {
+    console.error("Photo upload failed", error);
     if (stored) await deps.store.destroy(stored.publicId).catch(() => undefined);
     await deps.release(input.uid).catch(() => undefined);
     return { ok: false, status: 500, error: "Upload failed. Please try again." };
