@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--surface-muted);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--surface-muted);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--danger);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--accent);
+  --color-like: var(--like);
+  --color-paper: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-brand: var(--accent);
+  --color-brand-ink: var(--accent-ink);
+  --font-sans: var(--font-figtree);
+  --font-heading: var(--font-cormorant);
+  --font-serif: var(--font-cormorant);
+  --radius-sm: var(--radius-sm-token);
+  --radius-md: var(--radius-md-token);
+  --radius-lg: var(--radius-lg-token);
+  --radius-xl: var(--radius-lg-token);
+  --shadow-card: 0 1px 2px rgb(43 38 34 / 0.06), 0 4px 12px rgb(43 38 34 / 0.05);
+  --shadow-modal: 0 12px 40px rgb(43 38 34 / 0.18);
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-muted: #f3eee6;
+  --ink: #2b2622;
+  --ink-muted: #6f655c;
+  --line: #e6ded3;
+  --accent: var(--event-accent, #8a6a4f);
+  --accent-ink: var(--event-accent-ink, #ffffff);
+  --danger: #a33a2c;
+  --like: #b8433a;
+  --radius-sm-token: 6px;
+  --radius-md-token: 10px;
+  --radius-lg-token: 16px;
+  --radius: 10px;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+}
+
+[data-theme="stage"] {
+  --bg: #14110f;
+  --surface: #1d1916;
+  --surface-muted: #241f1b;
+  --ink: #f6f1ea;
+  --ink-muted: #b9aea3;
+  --line: #2e2824;
+  --dur-reveal: 900ms;
+  --reveal-delay: 2000ms;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes like-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@theme {
+  --animate-like-pop: like-pop 280ms var(--ease-out-soft);
+  --animate-pill-in: pill-in 200ms var(--ease-out-soft);
+}
+
+@keyframes stage-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes stage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@theme {
+  --animate-stage-fade: stage-fade var(--dur-reveal, 900ms) ease-out both;
+  --animate-stage-rise: stage-rise 700ms var(--ease-out-soft) var(--reveal-delay, 2000ms)
+    both;
+}
